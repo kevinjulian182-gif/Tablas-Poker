@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokermagia · NL25+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ TOKENS ═════════════════════════════════════════════════════ */
+:root {
+  --bg:       #0b0e14;
+  --bg2:      #0f1420;
+  --sur:      #141a26;
+  --sur2:     #18202e;
+  --sur3:     #1c2638;
+  --bdr:      #1e2a3e;
+  --bdr2:     #283650;
+  --txt:      #8ca0b8;
+  --txt2:     #c8daf0;
+  --mut:      #4a5870;
+  --dim:      #283448;
+  --acc:      #0dd8c8;
+  --acc2:     #f59e0b;
+  --acc-lo:   rgba(13,216,200,.08);
+  --acc-mid:  rgba(13,216,200,.18);
+  --acc-glow: rgba(13,216,200,.28);
+  --dot-clr:  rgba(255,255,255,.025);
+  --c1:       #b83050;
+  --c2:       #a87028;
+  --c3:       #28a06a;
+  --c4:       #3460b8;
+  --c1-glow:  rgba(184,48,80,.2);
+  --c2-glow:  rgba(168,112,40,.2);
+  --c3-glow:  rgba(40,160,106,.2);
+  --c4-glow:  rgba(52,96,184,.2);
+  --t:        .15s ease;
+  --rad:      2px;
+}
+[data-theme="light"] {
+  --bg:       #eef1f6;
+  --bg2:      #e4e8ef;
+  --sur:      #ffffff;
+  --sur2:     #f4f7fb;
+  --sur3:     #eaeff7;
+  --bdr:      #d0d8e8;
+  --bdr2:     #b0bcd0;
+  --txt:      #38465a;
+  --txt2:     #14202e;
+  --mut:      #647080;
+  --dim:      #a0aab8;
+  --acc:      #0776a0;
+  --acc2:     #c07000;
+  --acc-lo:   rgba(7,118,160,.07);
+  --acc-mid:  rgba(7,118,160,.15);
+  --acc-glow: rgba(7,118,160,.2);
+  --dot-clr:  rgba(0,0,0,.035);
+  --c1:       #9a2040;
+  --c2:       #8c5818;
+  --c3:       #1a7a50;
+  --c4:       #2248a0;
+  --c1-glow:  rgba(154,32,64,.15);
+  --c2-glow:  rgba(140,88,24,.15);
+  --c3-glow:  rgba(26,122,80,.15);
+  --c4-glow:  rgba(34,72,160,.15);
+}
+
+/* ═══ RESET ══════════════════════════════════════════════════════ */
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0 }
+html, body { height:100%; overflow:hidden }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot-clr) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--txt);
+  display: flex;
+  flex-direction: column;
+  transition: background-color .3s ease, color .3s ease;
+}
+button { background:none; border:none; cursor:pointer; font:inherit; color:inherit; font-family:inherit }
+::-webkit-scrollbar { width:4px; height:4px }
+::-webkit-scrollbar-track { background:transparent }
+::-webkit-scrollbar-thumb { background:var(--bdr2); border-radius:0 }
+::-webkit-scrollbar-thumb:hover { background:var(--mut) }
+
+/* ═══ HEADER ═════════════════════════════════════════════════════ */
+.hdr {
+  height: 48px;
+  background: var(--sur);
+  border-bottom: 1px solid var(--acc);
+  box-shadow: 0 1px 24px var(--acc-glow);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.logo { display:flex; align-items:baseline; gap:10px; flex-shrink:0 }
+.logo-pm {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--acc);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-shadow: 0 0 16px var(--acc-glow);
+}
+.logo-text { font-size: .65rem; font-weight: 600; letter-spacing: 1.2px; color: var(--txt); text-transform: uppercase; }
+.logo-level { font-family: 'JetBrains Mono', monospace; font-size: .56rem; color: var(--acc2); letter-spacing: .6px; font-weight: 500; }
+.logo-sep { width:1px; height:18px; background:var(--bdr2); flex-shrink:0; align-self:center }
+.hdr-center { flex:1; text-align:center; min-width:0 }
+.hdr-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem; font-weight: 700; color: var(--txt2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  letter-spacing: .7px; text-transform: uppercase;
+}
+.hdr-sub { font-family: 'JetBrains Mono', monospace; font-size: .56rem; color: var(--acc); letter-spacing: .5px; margin-top: 2px; font-weight: 500; opacity: .7; }
+.hdr-right { display:flex; align-items:center; gap:12px; flex-shrink:0 }
+.suits { font-size:.75rem; letter-spacing:3px; color:var(--dim) }
+.btn-theme {
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 14px;
+  border: none; background: transparent;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .6rem; font-weight: 700;
+  color: var(--txt); text-transform: uppercase; letter-spacing: .7px;
+  transition: color var(--t);
+  position: relative; z-index: 0; cursor: pointer;
+}
+.btn-theme::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+  background: var(--bdr2); transition: background var(--t);
+}
+.btn-theme::after {
+  content: ''; position: absolute; inset: 1px; z-index: -1;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+  background: var(--sur2); transition: background var(--t);
+}
+.btn-theme:hover { color: var(--acc) }
+.btn-theme:hover::before { background: var(--acc) }
+.btn-theme:hover::after { background: var(--bg2) }
+
+/* ═══ MAIN LAYOUT ════════════════════════════════════════════════ */
+.main {
+  flex: 1; display: grid;
+  grid-template-columns: 182px 1fr 182px;
+  overflow: hidden; min-height: 0;
+}
+@media (max-width: 1100px) {
+  .main { grid-template-columns: 160px 1fr 160px }
+}
+@media (max-width: 900px) {
+  .main { grid-template-columns: 138px 1fr 138px }
+}
+
+/* ═══ SIDE PANELS ════════════════════════════════════════════════ */
+.side {
+  background: var(--bg2);
+  border-right: 1px solid var(--bdr);
+  overflow-y: auto; overflow-x: hidden;
+}
+.side.right { border-right: none; border-left: 1px solid var(--bdr) }
+
+.grp { padding: 10px 0 8px; border-bottom: 1px solid var(--bdr) }
+.grp-hd {
+  display: flex; align-items: center; gap: 5px;
+  padding: 4px 14px 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .62rem; font-weight: 700; letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.grp-hd::before { content: '//'; opacity: .45; font-size: .56rem }
+.c-red   { color: var(--c1) }
+.c-blue  { color: var(--c4) }
+.c-green { color: var(--c3) }
+.c-amber { color: var(--c2) }
+.c-mut   { color: var(--mut) }
+.c-acc   { color: var(--acc) }
+
+.pos-tag {
+  padding: 3px 14px 2px;
+  font-size: .52rem; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--mut);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* nav button */
+.nav-btn {
+  display: block; width: 100%;
+  padding: 8px 12px 8px 28px;
+  text-align: left;
+  font-size: .7rem; font-weight: 600; letter-spacing: .3px;
+  color: var(--txt);
+  position: relative;
+  transition: color var(--t), background var(--t);
+}
+.nav-btn::before {
+  content: '';
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 5px; height: 5px;
+  border: 1px solid var(--bdr2);
+  transition: border-color var(--t), background var(--t);
+}
+.nav-btn:hover { color: var(--txt2); background: var(--sur3) }
+.nav-btn:hover::before { border-color: var(--acc); background: var(--acc-lo) }
+.nav-btn.active { color: var(--acc); background: var(--acc-lo) }
+.nav-btn.active::before { background: var(--acc); border-color: var(--acc) }
+
+/* ═══ CENTER ══════════════════════════════════════════════════════ */
+.center { display:flex; flex-direction:column; overflow:hidden; min-width:0 }
+.center-bar {
+  height: 36px; flex-shrink: 0;
+  background: var(--sur2);
+  border-bottom: 1px solid var(--bdr);
+  display: flex; align-items: center;
+  padding: 0 18px; gap: 12px;
+}
+.center-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .66rem; font-weight: 700;
+  color: var(--txt2); letter-spacing: .5px;
+  text-transform: uppercase; flex: 1; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.center-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem; font-weight: 700;
+  color: var(--acc2); letter-spacing: .4px;
+  background: var(--sur3); border: 1px solid var(--bdr2);
+  padding: 2px 8px; flex-shrink: 0;
+}
+.center-body {
+  flex: 1; overflow: auto;
+  padding: 18px 20px;
+  display: flex; align-items: flex-start; justify-content: center;
+}
+
+/* ═══ EMPTY STATE ═════════════════════════════════════════════════ */
+.empty {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  height: 100%; min-height: 200px; width: 100%;
+  gap: 8px;
+}
+.empty-pm {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 3.5rem; font-weight: 900;
+  color: var(--acc); opacity: .12;
+  letter-spacing: -2px; line-height: 1;
+}
+.empty-nl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .65rem; font-weight: 700;
+  color: var(--acc2); letter-spacing: 2px;
+  text-transform: uppercase; opacity: .5;
+}
+.empty-hint {
+  font-size: .62rem; color: var(--mut); margin-top: 4px;
+  letter-spacing: .3px;
+}
+.empty-hint span { opacity: .5 }
+
+/* ═══ RANGE GRID ══════════════════════════════════════════════════ */
+.rg-wrap { display:flex; flex-direction:column; gap:14px; align-items:center }
+.rg {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 2px;
+  width: min(calc(100vw - 420px), 560px);
+  aspect-ratio: 1;
+}
+@media (max-width: 900px) {
+  .rg { width: min(calc(100vw - 310px), 460px) }
+}
+.rc {
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(.46rem, 1.05vmin, .76rem);
+  font-weight: 700;
+  background: var(--sur2);
+  border: 1px solid var(--bdr);
+  color: var(--mut);
+  aspect-ratio: 1;
+  position: relative;
+  cursor: default;
+  transition: filter var(--t);
+  user-select: none;
+}
+.rc:hover { filter: brightness(1.18); z-index: 1 }
+.rc.c1 { background: var(--c1); color:#fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12) }
+.rc.c2 { background: var(--c2); color:#fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12) }
+.rc.c3 { background: var(--c3); color:#fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12) }
+.rc.c4 { background: var(--c4); color:#fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12) }
+.rc.c1,.rc.c2,.rc.c3,.rc.c4 { text-shadow: 0 1px 3px rgba(0,0,0,.55) }
+
+/* ═══ LEGEND ══════════════════════════════════════════════════════ */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 6px 16px;
+  justify-content: center;
+  font-size: .6rem; font-weight: 600; letter-spacing: .4px;
+  color: var(--txt);
+}
+.leg { display:flex; align-items:center; gap:5px }
+.leg-dot { width:10px; height:10px; flex-shrink:0 }
+
+/* ═══ BOTTOM BAR ══════════════════════════════════════════════════ */
+.bot {
+  height: 68px; flex-shrink: 0;
+  background: var(--sur);
+  border-top: 1px solid var(--bdr);
+  display: flex; align-items: stretch;
+  overflow: hidden;
+}
+.bot-sec {
+  display: flex; flex-direction: column;
+  padding: 6px 10px 4px;
+  border-right: 1px solid var(--bdr);
+  min-width: 0;
+}
+.bot-sec:last-child { border-right: none }
+.bot-hd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .55rem; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; margin-bottom: 5px;
+  white-space: nowrap; opacity: .8;
+}
+.bot-btns { display:flex; flex-wrap:wrap; gap:3px; align-content:flex-start }
+.bot-btn {
+  padding: 3px 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem; font-weight: 700; letter-spacing: .3px;
+  color: var(--txt);
+  border: 1px solid var(--bdr);
+  background: var(--sur2);
+  transition: color var(--t), border-color var(--t), background var(--t);
+  white-space: nowrap;
+}
+.bot-btn:hover { color: var(--txt2); border-color: var(--acc); background: var(--acc-lo) }
+.bot-btn.active { color: var(--acc); border-color: var(--acc); background: var(--acc-lo) }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ════════════════════════════════════════════════════ -->
+<header class="hdr">
+  <div class="logo">
+    <div class="logo-pm">PM</div>
+    <div>
+      <div class="logo-text">Pokermagia</div>
+      <div class="logo-level">NL25+</div>
+    </div>
+  </div>
+  <div class="logo-sep"></div>
+  <div class="hdr-center">
+    <div class="hdr-title" id="hdr-title">Tablas de Rangos</div>
+    <div class="hdr-sub" id="hdr-sub">Selecciona una posición</div>
+  </div>
+  <div class="hdr-right">
+    <div class="suits">♠ ♥ ♦ ♣</div>
+    <button class="btn-theme" id="btn-theme" onclick="toggleTheme()">
+      <span id="theme-icon">☀</span>
+      <span id="theme-lbl">Claro</span>
+    </button>
+  </div>
+</header>
+
+<!-- ══ MAIN ══════════════════════════════════════════════════════ -->
+<div class="main">
+
+  <!-- LEFT NAV -->
+  <nav class="side">
+    <div class="grp">
+      <div class="grp-hd c-green">OR · OPEN RAISE</div>
+      <button class="nav-btn" data-key="or25-ep"  onclick="load(this)">UTG</button>
+      <button class="nav-btn" data-key="or25-mp"  onclick="load(this)">MP</button>
+      <button class="nav-btn" data-key="or25-co"  onclick="load(this)">CO</button>
+      <button class="nav-btn" data-key="or25-btn" onclick="load(this)">BTN</button>
+      <button class="nav-btn" data-key="or25-sb"  onclick="load(this)">SB</button>
+    </div>
+    <div class="grp">
+      <div class="grp-hd c-blue">IP vs 3BET</div>
+      <div class="pos-tag">EP OPEN</div>
+      <button class="nav-btn" data-key="ip3b-ep35"   onclick="load(this)">3.5x</button>
+      <button class="nav-btn" data-key="ip3b-ep5"    onclick="load(this)">5x</button>
+      <div class="pos-tag">CO OPEN</div>
+      <button class="nav-btn" data-key="ip3b-co35"   onclick="load(this)">3.5x</button>
+      <button class="nav-btn" data-key="ip3b-co5"    onclick="load(this)">5x</button>
+      <div class="pos-tag">BTN OPEN vs SB</div>
+      <button class="nav-btn" data-key="ip3b-btnsb35" onclick="load(this)">3.5x</button>
+      <button class="nav-btn" data-key="ip3b-btnsb4"  onclick="load(this)">4x</button>
+      <div class="pos-tag">BTN OPEN vs BB</div>
+      <button class="nav-btn" data-key="ip3b-btnbb35" onclick="load(this)">3.5x</button>
+      <button class="nav-btn" data-key="ip3b-btnbb4"  onclick="load(this)">4x</button>
+    </div>
+    <div class="grp">
+      <div class="grp-hd c-red">OOP vs 3BET</div>
+      <div class="pos-tag">EP OPEN</div>
+      <button class="nav-btn" data-key="oop3b-ep3"    onclick="load(this)">3x</button>
+      <button class="nav-btn" data-key="oop3b-ep35"   onclick="load(this)">3.5x</button>
+      <div class="pos-tag">MP OPEN</div>
+      <button class="nav-btn" data-key="oop3b-mp3"    onclick="load(this)">3x</button>
+      <button class="nav-btn" data-key="oop3b-mp35"   onclick="load(this)">3.5x</button>
+      <div class="pos-tag">CO OPEN · 10-25bb</div>
+      <button class="nav-btn" data-key="oop3b-co103"  onclick="load(this)">3x</button>
+      <button class="nav-btn" data-key="oop3b-co1035" onclick="load(this)">3.5x</button>
+      <div class="pos-tag">CO OPEN · 25+bb</div>
+      <button class="nav-btn" data-key="oop3b-co253"  onclick="load(this)">3x</button>
+      <button class="nav-btn" data-key="oop3b-co2535" onclick="load(this)">3.5x</button>
+    </div>
+  </nav>
+
+  <!-- CENTER -->
+  <main class="center">
+    <div class="center-bar">
+      <div class="center-title" id="rng-title">Pokermagia — Tablas NL25+</div>
+      <div class="center-badge" id="rng-badge" style="display:none">—</div>
+    </div>
+    <div class="center-body">
+      <div id="display" class="empty">
+        <div class="empty-pm">PM</div>
+        <div class="empty-nl">NL25+</div>
+        <div class="empty-hint">
+          <span>←</span> Selecciona una posición <span>→</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT NAV -->
+  <nav class="side right">
+    <div class="grp">
+      <div class="grp-hd c-amber">BB GAME</div>
+      <button class="nav-btn" data-key="bb-vsep"     onclick="load(this)">vs EP</button>
+      <button class="nav-btn" data-key="bb-vsmp"     onclick="load(this)">vs MP</button>
+      <button class="nav-btn" data-key="bb-vsco"     onclick="load(this)">vs CO</button>
+      <button class="nav-btn" data-key="bb-vsbtn"    onclick="load(this)">vs BTN</button>
+      <button class="nav-btn" data-key="bb-vssb3"    onclick="load(this)">vs SB 3x</button>
+      <button class="nav-btn" data-key="bb-vssb35"   onclick="load(this)">vs SB 3.5x</button>
+      <button class="nav-btn" data-key="bb-vssblimp" onclick="load(this)">vs SB Limp</button>
+    </div>
+    <div class="grp">
+      <div class="grp-hd c-blue">SQZ · SB · BB</div>
+      <button class="nav-btn" data-key="sqz-btn"   onclick="load(this)">SQZ BTN</button>
+      <button class="nav-btn" data-key="sb-epbt"   onclick="load(this)">SB EP-BTN</button>
+      <button class="nav-btn" data-key="sb-cobt"   onclick="load(this)">SB CO-BTN</button>
+      <button class="nav-btn" data-key="sb-vsfish" onclick="load(this)">SB vs Fish</button>
+      <button class="nav-btn" data-key="bb25-vsep"  onclick="load(this)">BB vs EP</button>
+      <button class="nav-btn" data-key="bb25-vsco"  onclick="load(this)">BB vs CO</button>
+      <button class="nav-btn" data-key="bb25-vsbtn" onclick="load(this)">BB vs BTN</button>
+    </div>
+    <div class="grp">
+      <div class="grp-hd c-mut">OR vs SQZ</div>
+      <button class="nav-btn" data-key="orvsqz-ip"      onclick="load(this)">IP</button>
+      <button class="nav-btn" data-key="orvsqz-oop"     onclick="load(this)">OOP</button>
+      <button class="nav-btn" data-key="orvsqz-btnvsbb" onclick="load(this)">BTN vs BB</button>
+    </div>
+    <div class="grp">
+      <div class="grp-hd c-green">FISH</div>
+      <button class="nav-btn" data-key="fish-ipvsf"    onclick="load(this)">IP vs F</button>
+      <button class="nav-btn" data-key="fish-srpopvsf" onclick="load(this)">SRP OOP vs F</button>
+      <button class="nav-btn" data-key="fish-3bipvsf"  onclick="load(this)">3B IP vs F</button>
+      <button class="nav-btn" data-key="fish-3bopvsf"  onclick="load(this)">3B OOP vs F</button>
+    </div>
+    <div class="grp">
+      <div class="grp-hd c-acc">REG</div>
+      <button class="nav-btn" data-key="reg-3betoop" onclick="load(this)">3BET OOP</button>
+    </div>
+  </nav>
+</div>
+
+<!-- ══ BOTTOM ════════════════════════════════════════════════════ -->
+<div class="bot">
+  <div class="bot-sec" style="flex:2.2;min-width:0">
+    <div class="bot-hd c-red">3BET</div>
+    <div class="bot-btns">
+      <button class="bot-btn" data-key="3bet-mpcovsepmp" onclick="load(this)">MP/CO·EP/MP</button>
+      <button class="bot-btn" data-key="3bet-btnvsep"    onclick="load(this)">BTN·EP</button>
+      <button class="bot-btn" data-key="3bet-btnvsmp"    onclick="load(this)">BTN·MP</button>
+      <button class="bot-btn" data-key="3bet-btnvsco"    onclick="load(this)">BTN·CO</button>
+      <button class="bot-btn" data-key="3bet-sbvsep"     onclick="load(this)">SB·EP</button>
+      <button class="bot-btn" data-key="3bet-sbvsmp"     onclick="load(this)">SB·MP</button>
+      <button class="bot-btn" data-key="3bet-sbvsco"     onclick="load(this)">SB·CO</button>
+      <button class="bot-btn" data-key="3bet-sbvsbtn"    onclick="load(this)">SB·BTN</button>
+    </div>
+  </div>
+  <div class="bot-sec" style="flex:1.8;min-width:0">
+    <div class="bot-hd c-blue">COLD 4BET</div>
+    <div class="bot-btns">
+      <button class="bot-btn" data-key="c4b-ipvs8"   onclick="load(this)">IP vs 8</button>
+      <button class="bot-btn" data-key="c4b-ipvs75"  onclick="load(this)">IP vs 7.5</button>
+      <button class="bot-btn" data-key="c4b-bbvsip"  onclick="load(this)">BB·IP</button>
+      <button class="bot-btn" data-key="c4b-bbvscb"  onclick="load(this)">BB·CB</button>
+      <button class="bot-btn" data-key="c4b-bbvsep"  onclick="load(this)">BB·EP</button>
+      <button class="bot-btn" data-key="c4b-bbvscs"  onclick="load(this)">BB·CS</button>
+      <button class="bot-btn" data-key="c4b-bbvsbt"  onclick="load(this)">BB·BT</button>
+    </div>
+  </div>
+  <div class="bot-sec" style="flex:1.0;min-width:0">
+    <div class="bot-hd c-amber">vs C4B</div>
+    <div class="bot-btns">
+      <button class="bot-btn" data-key="vc4b-orep"  onclick="load(this)">OR EP</button>
+      <button class="bot-btn" data-key="vc4b-orbt"  onclick="load(this)">OR BTN</button>
+      <button class="bot-btn" data-key="vc4b-3bmp"  onclick="load(this)">3B MP</button>
+      <button class="bot-btn" data-key="vc4b-3bbtn" onclick="load(this)">3B BTN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCRIPTS ════════════════════════════════════════════════════ -->
+<script src="ranges25.js"></script>
+<script>
+
+const R = ['A','K','Q','J','T','9','8','7','6','5','4','3','2'];
+const CLS = { 1:'c1', 2:'c2', 3:'c3', 4:'c4' };
+
+function hand(i, j) {
+  if (i === j) return R[i] + R[j];
+  if (i < j)   return R[i] + R[j] + 's';
+  return R[j] + R[i] + 'o';
+}
+
+/* Legend per section — determined by key prefix */
+function getLegend(key) {
+  if (key.startsWith('or25'))      return [[4,'OR Raise'],[0,'No jugar']];
+  if (key.startsWith('ip3b'))      return [[1,'4BET'],[4,'Call'],[3,'Call/Mix'],[0,'Fold']];
+  if (key.startsWith('oop3b'))     return [[1,'4BET'],[3,'Call'],[0,'Fold']];
+  if (key.startsWith('bb-'))       return [[1,'3BET'],[4,'Call'],[3,'Mix/Float'],[0,'Fold']];
+  if (key.startsWith('sqz') || key.startsWith('sb-') || key.startsWith('bb25'))
+                                   return [[1,'3BET'],[4,'Raise'],[3,'Call'],[0,'Fold']];
+  if (key.startsWith('orvsqz'))    return [[4,'4BET'],[1,'Call'],[0,'Fold']];
+  if (key.startsWith('3bet'))      return [[1,'3BET Value'],[4,'3BET Bluff'],[3,'Mix'],[0,'No 3BET']];
+  if (key.startsWith('c4b'))       return [[1,'4BET'],[3,'Call'],[0,'Fold']];
+  if (key.startsWith('vc4b'))      return [[1,'5BET/ALIN'],[4,'Call'],[0,'Fold']];
+  if (key.startsWith('fish'))      return [[4,'IP Value'],[1,'Bluff/Semi'],[3,'Mix'],[0,'Check/Fold']];
+  if (key.startsWith('reg'))       return [[3,'3BET OOP'],[1,'4BET'],[2,'Call'],[4,'Mix'],[0,'Fold']];
+  return [[1,'c1'],[2,'c2'],[3,'c3'],[4,'c4'],[0,'No jugar']];
+}
+
+function renderRange(key, data) {
+  let html = '<div class="rg-wrap"><div class="rg">';
+  for (let i = 0; i < 13; i++) {
+    for (let j = 0; j < 13; j++) {
+      const v = data.grid[i][j];
+      const h = hand(i, j);
+      html += `<div class="rc ${CLS[v]||''}" title="${h}">${h}</div>`;
+    }
+  }
+  html += '</div><div class="legend">';
+  for (const [v, lbl] of getLegend(key)) {
+    if (v === 0) {
+      html += `<div class="leg"><div class="leg-dot" style="background:var(--sur2);border:1px solid var(--bdr)"></div>${lbl}</div>`;
+    } else {
+      html += `<div class="leg"><div class="leg-dot" style="background:var(--c${v})"></div>${lbl}</div>`;
+    }
+  }
+  html += '</div></div>';
+  return html;
+}
+
+let currentKey = null;
+
+function load(btn) {
+  document.querySelectorAll('[data-key]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const key = btn.dataset.key;
+  currentKey = key;
+  const disp   = document.getElementById('display');
+  const title  = document.getElementById('rng-title');
+  const sub    = document.getElementById('hdr-sub');
+  const hdrTit = document.getElementById('hdr-title');
+  const badge  = document.getElementById('rng-badge');
+  disp.className = '';
+  const data = ranges25[key];
+  if (data) {
+    const colored = data.grid.flat().filter(v => v > 0).length;
+    const total = 169;
+    const pct = ((colored / total) * 100).toFixed(1);
+    title.textContent  = data.label;
+    hdrTit.textContent = data.label;
+    sub.textContent    = `${colored} combos · ${pct}%`;
+    badge.style.display = '';
+    badge.textContent = `${colored} combos`;
+    disp.innerHTML = renderRange(key, data);
+  } else {
+    title.textContent  = key;
+    hdrTit.textContent = key;
+    sub.textContent    = '';
+    badge.style.display = 'none';
+    disp.innerHTML = `<div class="empty"><div class="empty-pm" style="font-size:3rem;opacity:.3">?</div>
+      <div class="empty-nl" style="margin-top:8px">Rango no disponible</div></div>`;
+  }
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.dataset.theme === 'dark';
+  html.dataset.theme = isDark ? 'light' : 'dark';
+  document.getElementById('theme-icon').textContent = isDark ? '☾' : '☀';
+  document.getElementById('theme-lbl').textContent  = isDark ? 'Oscuro' : 'Claro';
+}
+
+document.addEventListener('keydown', e => {
+  const all = [...document.querySelectorAll('[data-key]')];
+  if (!all.length) return;
+  const idx = currentKey ? all.findIndex(b => b.dataset.key === currentKey) : -1;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    const next = all[(idx + 1) % all.length];
+    next.click(); next.scrollIntoView({ block:'nearest' });
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    const prev = all[(idx - 1 + all.length) % all.length];
+    prev.click(); prev.scrollIntoView({ block:'nearest' });
+  }
+});
+</script>
+</body>
+</html>

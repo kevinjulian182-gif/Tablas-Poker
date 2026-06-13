@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokermagia · Tablas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0b0e14;
+  --bg2:      #0f1420;
+  --sur:      #141a26;
+  --sur2:     #18202e;
+  --bdr:      #1e2a3e;
+  --bdr2:     #283650;
+  --txt:      #8ca0b8;
+  --txt2:     #c8daf0;
+  --mut:      #4a5870;
+  --dim:      #283448;
+  --acc:      #0dd8c8;
+  --acc2:     #f59e0b;
+  --acc-lo:   rgba(13,216,200,.08);
+  --acc-glow: rgba(13,216,200,.3);
+  --dot-clr:  rgba(255,255,255,.025);
+  --t:        .2s ease;
+}
+[data-theme="light"] {
+  --bg:       #eef1f6;
+  --bg2:      #e4e8ef;
+  --sur:      #ffffff;
+  --sur2:     #f4f7fb;
+  --bdr:      #d0d8e8;
+  --bdr2:     #b0bcd0;
+  --txt:      #38465a;
+  --txt2:     #14202e;
+  --mut:      #647080;
+  --dim:      #a0aab8;
+  --acc:      #0776a0;
+  --acc2:     #c07000;
+  --acc-lo:   rgba(7,118,160,.07);
+  --acc-glow: rgba(7,118,160,.25);
+  --dot-clr:  rgba(0,0,0,.035);
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0 }
+html, body {
+  height:100%;
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot-clr) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--txt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: background-color .3s, color .3s;
+}
+button { background:none; border:none; cursor:pointer; font:inherit; color:inherit }
+
+/* theme toggle top-right */
+.btn-theme {
+  position: fixed; top: 16px; right: 20px;
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .6rem; font-weight: 700;
+  color: var(--txt); text-transform: uppercase; letter-spacing: .7px;
+  transition: color var(--t);
+  position: fixed; z-index: 10;
+}
+.btn-theme:hover { color: var(--acc) }
+
+/* logo block */
+.logo-block {
+  text-align: center;
+  margin-bottom: 52px;
+}
+.logo-pm {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 3.2rem; font-weight: 900;
+  color: var(--acc);
+  letter-spacing: -1px; line-height: 1;
+  text-shadow: 0 0 48px var(--acc-glow);
+}
+.logo-tagline {
+  font-size: .65rem; font-weight: 600; letter-spacing: 3px;
+  color: var(--mut); text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* cards container */
+.cards {
+  display: flex;
+  gap: 28px;
+  align-items: stretch;
+}
+@media (max-width: 680px) {
+  .cards { flex-direction: column; gap: 18px }
+}
+
+/* each card */
+.card {
+  display: flex; flex-direction: column;
+  width: 260px;
+  background: var(--sur);
+  border: 1px solid var(--bdr);
+  padding: 32px 28px 28px;
+  cursor: pointer;
+  transition: border-color var(--t), box-shadow var(--t), transform var(--t);
+  text-decoration: none; color: inherit;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--card-accent, var(--acc));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+.card:hover::before { transform: scaleX(1) }
+.card:hover {
+  border-color: var(--card-accent, var(--acc));
+  box-shadow: 0 4px 32px rgba(0,0,0,.25), 0 0 0 1px var(--card-accent, var(--acc));
+  transform: translateY(-3px);
+}
+
+.card-lvl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.6rem; font-weight: 900;
+  color: var(--card-accent, var(--acc));
+  letter-spacing: -0.5px; line-height: 1;
+  margin-bottom: 6px;
+  text-shadow: 0 0 24px var(--card-glow, var(--acc-glow));
+}
+.card-name {
+  font-size: .6rem; font-weight: 700; letter-spacing: 2px;
+  color: var(--mut); text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.card-desc {
+  font-size: .72rem; line-height: 1.6;
+  color: var(--txt);
+  flex: 1;
+  margin-bottom: 24px;
+}
+.card-desc strong {
+  color: var(--txt2); font-weight: 600;
+}
+.card-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem; font-weight: 700; letter-spacing: .8px;
+  color: var(--mut); text-transform: uppercase;
+  padding-top: 16px;
+  border-top: 1px solid var(--bdr);
+}
+.card-count span {
+  color: var(--card-accent, var(--acc));
+  font-size: .7rem;
+}
+.card-arrow {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: .65rem; color: var(--card-accent, var(--acc));
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity var(--t), transform var(--t);
+}
+.card:hover .card-arrow { opacity: 1; transform: translateX(0) }
+
+/* NL2-NL10 card */
+.card-micro {
+  --card-accent: #0dd8c8;
+  --card-glow: rgba(13,216,200,.25);
+}
+[data-theme="light"] .card-micro {
+  --card-accent: #0776a0;
+}
+
+/* NL25+ card */
+.card-nl25 {
+  --card-accent: #f59e0b;
+  --card-glow: rgba(245,158,11,.25);
+}
+[data-theme="light"] .card-nl25 {
+  --card-accent: #c07000;
+}
+
+/* footer */
+.footer {
+  position: fixed; bottom: 20px;
+  font-size: .58rem; letter-spacing: .6px;
+  color: var(--dim); text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace;
+}
+</style>
+</head>
+<body>
+
+<button class="btn-theme" onclick="toggleTheme()">
+  <span id="theme-icon">☀</span>
+  <span id="theme-lbl">Claro</span>
+</button>
+
+<div class="logo-block">
+  <div class="logo-pm">PM</div>
+  <div class="logo-tagline">Pokermagia · Tablas de Rangos</div>
+</div>
+
+<div class="cards">
+
+  <a class="card card-micro" href="tablas_micros.html">
+    <div class="card-lvl">NL2–NL10</div>
+    <div class="card-name">Micros</div>
+    <div class="card-desc">
+      Rangos para <strong>NL2, NL5 y NL10</strong>.<br>
+      OR · F3BET · 4BET · BB Game · 3BET · SQZ · Cold 4BET · ROL.
+    </div>
+    <div class="card-count">
+      <span>39</span> rangos disponibles
+      <div class="card-arrow">→ Abrir</div>
+    </div>
+  </a>
+
+  <a class="card card-nl25" href="tablas_nl25.html">
+    <div class="card-lvl">NL25+</div>
+    <div class="card-name">Stakes Medios</div>
+    <div class="card-desc">
+      Rangos para <strong>NL25, NL50 y NL100</strong>.<br>
+      OR · IP/OOP vs 3BET · BB Game · SQZ · 3BET · Cold 4BET · Fish · Reg.
+    </div>
+    <div class="card-count">
+      <span>62</span> rangos disponibles
+      <div class="card-arrow">→ Abrir</div>
+    </div>
+  </a>
+
+</div>
+
+<div class="footer">♠ ♥ ♦ ♣ &nbsp;·&nbsp; Pokermagia</div>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.dataset.theme === 'dark';
+  html.dataset.theme = isDark ? 'light' : 'dark';
+  document.getElementById('theme-icon').textContent = isDark ? '☾' : '☀';
+  document.getElementById('theme-lbl').textContent  = isDark ? 'Oscuro' : 'Claro';
+}
+</script>
+</body>
+</html>

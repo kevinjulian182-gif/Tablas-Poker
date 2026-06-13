@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokermagia · NL2–NL10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ TOKENS ═════════════════════════════════════════════════════ */
+:root {
+  --bg:       #0b0e14;
+  --bg2:      #0f1420;
+  --sur:      #141a26;
+  --sur2:     #18202e;
+  --sur3:     #1c2638;
+  --bdr:      #1e2a3e;
+  --bdr2:     #283650;
+  --txt:      #8ca0b8;
+  --txt2:     #c8daf0;
+  --mut:      #4a5870;
+  --dim:      #283448;
+  --acc:      #0dd8c8;
+  --acc2:     #f59e0b;
+  --acc-lo:   rgba(13,216,200,.08);
+  --acc-mid:  rgba(13,216,200,.18);
+  --acc-glow: rgba(13,216,200,.28);
+  --dot-clr:  rgba(255,255,255,.025);
+  --c1:       #b83050;
+  --c2:       #a87028;
+  --c3:       #28a06a;
+  --c4:       #3460b8;
+  --c1-glow:  rgba(184,48,80,.2);
+  --c2-glow:  rgba(168,112,40,.2);
+  --c3-glow:  rgba(40,160,106,.2);
+  --c4-glow:  rgba(52,96,184,.2);
+  --t:        .15s ease;
+  --rad:      2px;
+}
+[data-theme="light"] {
+  --bg:       #eef1f6;
+  --bg2:      #e4e8ef;
+  --sur:      #ffffff;
+  --sur2:     #f4f7fb;
+  --sur3:     #eaeff7;
+  --bdr:      #d0d8e8;
+  --bdr2:     #b0bcd0;
+  --txt:      #38465a;
+  --txt2:     #14202e;
+  --mut:      #647080;
+  --dim:      #a0aab8;
+  --acc:      #0776a0;
+  --acc2:     #c07000;
+  --acc-lo:   rgba(7,118,160,.07);
+  --acc-mid:  rgba(7,118,160,.15);
+  --acc-glow: rgba(7,118,160,.2);
+  --dot-clr:  rgba(0,0,0,.035);
+  --c1:       #9a2040;
+  --c2:       #8c5818;
+  --c3:       #1a7a50;
+  --c4:       #2248a0;
+  --c1-glow:  rgba(154,32,64,.15);
+  --c2-glow:  rgba(140,88,24,.15);
+  --c3-glow:  rgba(26,122,80,.15);
+  --c4-glow:  rgba(34,72,160,.15);
+}
+
+/* ═══ RESET ══════════════════════════════════════════════════════ */
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0 }
+html, body { height:100%; overflow:hidden }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot-clr) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--txt);
+  display: flex;
+  flex-direction: column;
+  transition: background-color .3s ease, color .3s ease;
+}
+button { background:none; border:none; cursor:pointer; font:inherit; color:inherit; font-family:inherit }
+::-webkit-scrollbar { width:4px; height:4px }
+::-webkit-scrollbar-track { background:transparent }
+::-webkit-scrollbar-thumb { background:var(--bdr2); border-radius:0 }
+::-webkit-scrollbar-thumb:hover { background:var(--mut) }
+
+/* ═══ HEADER ═════════════════════════════════════════════════════ */
+.hdr {
+  height: 48px;
+  background: var(--sur);
+  border-bottom: 1px solid var(--acc);
+  box-shadow: 0 1px 24px var(--acc-glow);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.logo { display:flex; align-items:baseline; gap:10px; flex-shrink:0 }
+.logo-pm {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--acc);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-shadow: 0 0 16px var(--acc-glow);
+}
+.logo-text {
+  font-size: .65rem; font-weight: 600; letter-spacing: 1.2px;
+  color: var(--txt); text-transform: uppercase;
+}
+.logo-level {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .56rem; color: var(--mut); letter-spacing: .6px; font-weight: 500;
+}
+.logo-sep { width:1px; height:18px; background:var(--bdr2); flex-shrink:0; align-self:center }
+.hdr-center { flex:1; text-align:center; min-width:0 }
+.hdr-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem; font-weight: 700; color: var(--txt2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  letter-spacing: .7px; text-transform: uppercase;
+}
+.hdr-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .56rem; color: var(--acc); letter-spacing: .5px;
+  margin-top: 2px; font-weight: 500; opacity: .7;
+}
+.hdr-right { display:flex; align-items:center; gap:12px; flex-shrink:0 }
+.suits { font-size:.75rem; letter-spacing:3px; color:var(--dim) }
+
+/* ── btn-theme: angular cut-corner ── */
+.btn-theme {
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 14px;
+  border: none; background: transparent;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .6rem; font-weight: 700;
+  color: var(--txt); text-transform: uppercase; letter-spacing: .7px;
+  transition: color var(--t);
+  position: relative; z-index: 0; cursor: pointer;
+}
+.btn-theme::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+  background: var(--bdr2); transition: background var(--t);
+}
+.btn-theme::after {
+  content: ''; position: absolute; inset: 1px; z-index: -1;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+  background: var(--sur2); transition: background var(--t);
+}
+.btn-theme:hover { color: var(--acc) }
+.btn-theme:hover::before { background: var(--acc) }
+.btn-theme:hover::after { background: var(--bg2) }
+
+/* ═══ MAIN LAYOUT ════════════════════════════════════════════════ */
+.main {
+  flex: 1; display: grid;
+  grid-template-columns: 178px 1fr 178px;
+  overflow: hidden; min-height: 0;
+}
+@media (max-width: 1100px) {
+  .main { grid-template-columns: 158px 1fr 158px }
+  .nav-btn { font-size: .66rem !important; padding: 7px 10px 7px 26px !important }
+}
+@media (max-width: 900px) {
+  .main { grid-template-columns: 136px 1fr 136px }
+  .nav-btn { font-size: .62rem !important; padding: 6px 8px 6px 24px !important }
+  .center-body { padding: 8px 10px }
+}
+
+/* ═══ SIDE PANELS ════════════════════════════════════════════════ */
+.side {
+  background: var(--bg2);
+  border-right: 1px solid var(--bdr);
+  overflow-y: auto; overflow-x: hidden;
+}
+.side.right { border-right: none; border-left: 1px solid var(--bdr) }
+
+.grp { padding: 10px 0 8px; border-bottom: 1px solid var(--bdr) }
+
+/* group header with // prefix */
+.grp-hd {
+  display: flex; align-items: center; gap: 5px;
+  padding: 4px 14px 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .62rem; font-weight: 700; letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.grp-hd::before { content: '//'; opacity: .45; font-size: .56rem }
+.c-red   { color: var(--c1) }
+.c-blue  { color: var(--c4) }
+.c-green { color: var(--c3) }
+.c-amber { color: var(--c2) }
+.c-acc   { color: var(--acc) }
+.c-mut   { color: var(--mut) }
+
+.pos-tag {
+  font-family: 'JetBrains Mono', monospace;
+  display: flex; align-items: center; gap: 5px;
+  padding: 7px 14px 3px;
+  font-size: .55rem; font-weight: 700; letter-spacing: 1.4px;
+  text-transform: uppercase; color: var(--dim);
+}
+.pos-tag::before { content: '—'; font-size: .56rem; opacity: .5 }
+
+/* ── nav-btn: monospace with animated arrow ── */
+.nav-btn {
+  display: flex; align-items: center;
+  width: 100%;
+  padding: 8px 12px 8px 28px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .73rem; font-weight: 500;
+  color: var(--mut); text-transform: uppercase; letter-spacing: .2px;
+  transition: color var(--t), background var(--t);
+  position: relative;
+}
+.nav-btn::before {
+  content: '›';
+  position: absolute; left: 11px; top: 50%;
+  transform: translateY(-50%);
+  font-size: .9rem; line-height: 1;
+  color: var(--dim);
+  transition: color var(--t), left var(--t);
+}
+.nav-btn::after { /* left accent line */
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px; background: var(--acc);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform .15s ease;
+}
+.nav-btn:hover { color: var(--txt); background: var(--sur2) }
+.nav-btn:hover::before { color: var(--txt); left: 13px }
+.nav-btn.active {
+  color: var(--acc); background: var(--acc-lo); font-weight: 700;
+}
+.nav-btn.active::before { content: '▸'; color: var(--acc); left: 10px }
+.nav-btn.active::after { transform: scaleY(1) }
+
+/* ═══ CENTER ═════════════════════════════════════════════════════ */
+.center {
+  display: flex; flex-direction: column;
+  overflow: hidden; background: var(--bg);
+}
+.center-bar {
+  background: var(--sur); border-bottom: 1px solid var(--bdr);
+  padding: 9px 18px; flex-shrink: 0;
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 12px;
+}
+.center-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .66rem; font-weight: 700; color: var(--txt2);
+  letter-spacing: .6px; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+}
+.center-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .6rem; padding: 3px 10px;
+  border: 1px solid var(--acc); border-radius: 0;
+  color: var(--acc); font-weight: 600; letter-spacing: .5px;
+  background: var(--acc-lo); white-space: nowrap; flex-shrink: 0;
+}
+.center-body {
+  flex: 1; overflow-y: auto;
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px 14px;
+}
+/* #display must be full-width so nested rg-wrap can expand */
+#display {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ═══ EMPTY STATE ════════════════════════════════════════════════ */
+.empty { text-align: center; user-select: none; align-items: center; width: 100% }
+.empty-pm {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 5rem; font-weight: 700;
+  letter-spacing: 4px; line-height: 1;
+  color: var(--acc); opacity: .1;
+  text-shadow: 0 0 60px var(--acc);
+}
+.empty-nl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .62rem; letter-spacing: 4px; color: var(--dim);
+  margin-top: 16px; font-weight: 700; text-transform: uppercase;
+}
+.empty-hint {
+  font-size: .7rem; color: var(--mut); margin-top: 28px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; font-weight: 400;
+}
+.empty-hint span { font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--acc); opacity: .5 }
+
+/* ═══ RANGE GRID — BIGGER ════════════════════════════════════════ */
+/* min() ensures grid never overflows center-body vertically (accounts for header+bottom+bars+legend) */
+.rg-wrap { width: min(780px, calc(100% - 8px), calc(100vh - 238px)) }
+
+.rg {
+  display: grid; grid-template-columns: repeat(13,1fr);
+  gap: 1px; background: var(--bdr);
+  border: 1px solid var(--acc-lo); border-radius: 0;
+  overflow: hidden;
+}
+.rc {
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  /* Scale text with grid size (vmin tracks the limiting viewport dimension) */
+  font-size: clamp(.6rem, 1.35vmin, .92rem);
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--sur); color: var(--dim);
+  cursor: default;
+  transition: transform .12s ease;
+  user-select: none; position: relative; letter-spacing: -.2px;
+}
+.rc:hover {
+  transform: scale(1.7); z-index: 20;
+  outline: 1px solid var(--acc);
+  box-shadow: 0 6px 20px rgba(0,0,0,.8), 0 0 12px var(--acc-glow);
+}
+.rc.c1 { background: var(--c1); color:#fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12) }
+.rc.c2 { background: var(--c2); color:#fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12) }
+.rc.c3 { background: var(--c3); color:#fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12) }
+.rc.c4 { background: var(--c4); color:#fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12) }
+
+/* Colored-cell text shadow for legibility on vivid backgrounds */
+.rc.c1,.rc.c2,.rc.c3,.rc.c4 { text-shadow: 0 1px 3px rgba(0,0,0,.55) }
+
+/* Split cells */
+.rc.split { color: #fff; font-size: clamp(.54rem, 1.2vmin, .82rem); font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,.55) }
+.rc.split::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+.rc.split::after {
+  content: ''; position: absolute; inset: 0; z-index: 2;
+  width: 1px; left: var(--sp, 50%);
+  background: rgba(255,255,255,.25); pointer-events: none;
+}
+
+/* ═══ LEGEND ═════════════════════════════════════════════════════ */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 6px 16px;
+  justify-content: center; padding: 14px 0 2px;
+  margin-top: 12px; border-top: 1px solid var(--bdr);
+}
+.leg {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem; color: var(--mut); font-weight: 600;
+  letter-spacing: .3px; white-space: nowrap; text-transform: uppercase;
+}
+.leg-dot { width: 9px; height: 9px; border-radius: 0; flex-shrink: 0 }
+
+/* ═══ CONTENT CARDS (shared) ═════════════════════════════════════ */
+.card-head {
+  padding: 7px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .56rem; font-weight: 700; letter-spacing: 1.4px;
+  text-transform: uppercase; border-bottom: 1px solid var(--bdr);
+  background: var(--sur2); color: var(--acc);
+  display: flex; align-items: center; gap: 5px;
+}
+.card-head::before { content: '//'; opacity: .45; font-size: .5rem }
+
+/* ═══ BETS PANEL ═════════════════════════════════════════════════ */
+.bets-wrap {
+  width: 100%; max-width: 640px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+@media (max-width: 700px) { .bets-wrap { grid-template-columns: 1fr } }
+.bets-card {
+  background: var(--sur); border: 1px solid var(--bdr);
+  border-left: 2px solid var(--acc-lo); border-radius: 0; overflow: hidden;
+}
+.bets-card-full { grid-column: 1 / -1 }
+.bets-head {
+  padding: 7px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .56rem; font-weight: 700; letter-spacing: 1.4px;
+  text-transform: uppercase; border-bottom: 1px solid var(--bdr);
+  background: var(--sur2); color: var(--acc);
+}
+.bets-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 14px; border-bottom: 1px solid var(--bdr); gap: 8px; font-size: .7rem;
+}
+.bets-row:last-child { border-bottom: none }
+.bets-key { color: var(--mut); font-variant-numeric: tabular-nums }
+.bets-val {
+  font-weight: 600; color: var(--txt2); font-variant-numeric: tabular-nums;
+  font-family: 'JetBrains Mono', monospace; white-space: nowrap; font-size: .7rem;
+}
+.bets-4col { display: grid; grid-template-columns: repeat(4, 1fr) }
+.bets-4col .bets-row {
+  border-right: 1px solid var(--bdr); justify-content: center;
+  flex-direction: column; gap: 3px; text-align: center; padding: 9px 6px;
+}
+.bets-4col .bets-row:nth-child(4n) { border-right: none }
+
+/* ═══ STATS PANEL ════════════════════════════════════════════════ */
+.stats-wrap { width: 100%; max-width: 660px; display: flex; flex-direction: column; gap: 10px }
+.stats-card { background: var(--sur); border: 1px solid var(--bdr); border-left: 2px solid var(--acc-lo); border-radius: 0; overflow: hidden }
+.stats-head {
+  padding: 7px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .56rem; font-weight: 700; letter-spacing: 1.4px;
+  text-transform: uppercase; border-bottom: 1px solid var(--bdr);
+  background: var(--sur2); color: var(--acc);
+}
+.player-types { display: grid; grid-template-columns: repeat(2, 1fr) }
+.pt-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-bottom: 1px solid var(--bdr);
+  border-right: 1px solid var(--bdr); font-size: .7rem;
+}
+.pt-row:nth-child(2n) { border-right: none }
+.pt-row:nth-last-child(-n+2) { border-bottom: none }
+.pt-dot { width: 7px; height: 7px; border-radius: 0; flex-shrink: 0 }
+.pt-name { font-weight: 600; color: var(--txt2); min-width: 72px }
+.pt-stats { color: var(--mut); font-size: .63rem; font-variant-numeric: tabular-nums; font-family: 'JetBrains Mono', monospace }
+
+.stats-table { width: 100%; border-collapse: collapse; font-size: .67rem }
+.stats-table th {
+  background: var(--sur2); padding: 6px 10px; text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--acc); font-weight: 700; letter-spacing: .8px;
+  text-transform: uppercase; font-size: .56rem; border-bottom: 1px solid var(--bdr);
+}
+.stats-table th:first-child { text-align: left }
+.stats-table td {
+  padding: 6px 10px; text-align: center; border-bottom: 1px solid var(--bdr);
+  color: var(--txt); font-variant-numeric: tabular-nums; font-family: 'JetBrains Mono', monospace;
+}
+.stats-table td:first-child { text-align: left; font-weight: 600; color: var(--txt2); font-family: 'Inter', sans-serif }
+.stats-table tr:last-child td { border-bottom: none }
+
+/* ═══ PREMISAS PANEL ═════════════════════════════════════════════ */
+.prem-wrap { width: 100%; max-width: 580px; display: flex; flex-direction: column; gap: 10px }
+.prem-card { background: var(--sur); border: 1px solid var(--bdr); border-left: 2px solid var(--acc-lo); border-radius: 0; overflow: hidden }
+.prem-head {
+  padding: 7px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .56rem; font-weight: 700; letter-spacing: 1.4px;
+  text-transform: uppercase; border-bottom: 1px solid var(--bdr);
+  background: var(--sur2); color: var(--acc);
+}
+.prem-body { padding: 14px 18px }
+.prem-alert {
+  background: var(--bg2); border: 1px solid var(--bdr);
+  border-left: 2px solid var(--c1); border-radius: 0;
+  padding: 10px 14px; font-size: .72rem; font-weight: 500;
+  color: var(--txt2); margin-bottom: 12px; line-height: 1.55;
+}
+.prem-list { list-style: none; display: flex; flex-direction: column; gap: 6px }
+.prem-list li {
+  display: flex; gap: 10px; font-size: .72rem;
+  line-height: 1.55; color: var(--txt); padding: 3px 0;
+}
+.prem-list li::before {
+  content: '›';
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--acc); font-weight: 700; font-size: .9rem;
+  line-height: 1.2; flex-shrink: 0;
+}
+.prem-footer {
+  font-size: .72rem; font-weight: 500; color: var(--c3);
+  text-align: center; padding: 10px 16px; line-height: 1.55;
+  border-top: 1px solid var(--bdr); background: var(--sur2);
+}
+
+/* ═══ BOTTOM BAR ═════════════════════════════════════════════════ */
+.bot {
+  height: 72px; background: var(--bg2);
+  border-top: 1px solid var(--acc);
+  box-shadow: 0 -2px 20px var(--acc-glow);
+  display: flex; align-items: stretch;
+  flex-shrink: 0; overflow: hidden;
+}
+.bot-sec {
+  display: flex; flex-direction: column;
+  border-right: 1px solid var(--bdr);
+  padding: 0; min-width: 0; overflow: hidden;
+  position: relative;
+}
+.bot-sec::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: currentColor; opacity: .3; pointer-events: none;
+}
+.bot-sec:last-child { border-right: none }
+.bot-hd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem; font-weight: 700; letter-spacing: 1.6px;
+  text-transform: uppercase; padding: 7px 12px 3px 14px;
+  flex-shrink: 0; opacity: 1;
+}
+.bot-btns {
+  display: flex; gap: 5px; padding: 0 10px 7px 10px;
+  overflow-x: auto; align-items: center;
+}
+.bot-btns::-webkit-scrollbar { display: none }
+
+/* ── bot-btn: parallelogram shape ── */
+.bot-btn {
+  border: none; background: transparent;
+  position: relative; z-index: 0;
+  padding: 6px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .67rem; font-weight: 700;
+  color: var(--mut); text-transform: uppercase; letter-spacing: .5px;
+  white-space: nowrap; flex-shrink: 0;
+  transition: color var(--t); cursor: pointer;
+}
+.bot-btn::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  background: var(--bdr); transition: background var(--t);
+}
+.bot-btn::after {
+  content: ''; position: absolute; inset: 1px; z-index: -1;
+  clip-path: polygon(5px 0%, 100% 0%, calc(100% - 5px) 100%, 0% 100%);
+  background: var(--sur); transition: background var(--t);
+}
+.bot-btn:hover { color: var(--txt2) }
+.bot-btn:hover::before { background: var(--bdr2) }
+.bot-btn:hover::after { background: var(--sur2) }
+.bot-btn.active { color: var(--acc) }
+.bot-btn.active::before { background: var(--acc) }
+.bot-btn.active::after { background: var(--bg2) }
+.bot-btn.active { text-shadow: 0 0 8px var(--acc-glow) }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ════════════════════════════════════════════════════ -->
+<header class="hdr">
+  <div class="logo">
+    <div class="logo-pm">PM</div>
+    <div>
+      <div class="logo-text">Pokermagia</div>
+      <div class="logo-level">NL2 · NL5 · NL10</div>
+    </div>
+  </div>
+  <div class="logo-sep"></div>
+  <div class="hdr-center">
+    <div class="hdr-title" id="hdr-title">Tablas de Rangos</div>
+    <div class="hdr-sub" id="hdr-sub">Selecciona una posición</div>
+  </div>
+  <div class="hdr-right">
+    <div class="suits">♠ ♥ ♦ ♣</div>
+    <button class="btn-theme" id="btn-theme" onclick="toggleTheme()">
+      <span id="theme-icon">☀</span>
+      <span id="theme-lbl">Claro</span>
+    </button>
+  </div>
+</header>
+
+<!-- ══ MAIN ══════════════════════════════════════════════════════ -->
+<div class="main">
+
+  <!-- LEFT NAV -->
+  <nav class="side">
+    <div class="grp">
+      <div class="grp-hd c-red">OR · F3BET · 4BET</div>
+      <div class="pos-tag">EARLY</div>
+      <button class="nav-btn" data-key="or-early-vsMP"  onclick="load(this)">vs MP</button>
+      <button class="nav-btn" data-key="or-early-vsCO"  onclick="load(this)">vs CO</button>
+      <button class="nav-btn" data-key="or-early-vsBTN" onclick="load(this)">vs BTN</button>
+      <button class="nav-btn" data-key="or-early-vsSB"  onclick="load(this)">vs SB</button>
+      <button class="nav-btn" data-key="or-early-vsBB"  onclick="load(this)">vs BB</button>
+      <div class="pos-tag">MIDDLE</div>
+      <button class="nav-btn" data-key="or-mid-vsCO"    onclick="load(this)">vs CO</button>
+      <button class="nav-btn" data-key="or-mid-vsBTN"   onclick="load(this)">vs BTN</button>
+      <button class="nav-btn" data-key="or-mid-vsSB"    onclick="load(this)">vs SB</button>
+      <button class="nav-btn" data-key="or-mid-vsBB"    onclick="load(this)">vs BB</button>
+      <div class="pos-tag">CUTOFF</div>
+      <button class="nav-btn" data-key="or-co-vsBTN"    onclick="load(this)">vs BTN</button>
+      <button class="nav-btn" data-key="or-co-vsSB"     onclick="load(this)">vs SB</button>
+      <button class="nav-btn" data-key="or-co-vsBB"     onclick="load(this)">vs BB</button>
+      <div class="pos-tag">BUTTON</div>
+      <button class="nav-btn" data-key="or-btn-vsSB"    onclick="load(this)">vs SB</button>
+      <button class="nav-btn" data-key="or-btn-vsBB"    onclick="load(this)">vs BB</button>
+      <div class="pos-tag">SMALL BLIND</div>
+      <button class="nav-btn" data-key="or-sb-vsBB"     onclick="load(this)">vs BB</button>
+    </div>
+  </nav>
+
+  <!-- CENTER -->
+  <main class="center">
+    <div class="center-bar">
+      <div class="center-title" id="rng-title">Pokermagia — Tablas NL2·NL10</div>
+      <div class="center-badge" id="rng-badge" style="display:none">—</div>
+    </div>
+    <div class="center-body">
+      <div id="display" class="empty">
+        <div class="empty-pm">PM</div>
+        <div class="empty-nl">NL2 · NL10</div>
+        <div class="empty-hint">
+          <span>←</span> Selecciona una posición <span>→</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT NAV -->
+  <nav class="side right">
+    <div class="grp">
+      <div class="grp-hd c-red">BB GAME</div>
+      <button class="nav-btn" data-key="bb-vsEP"  onclick="load(this)">vs EP</button>
+      <button class="nav-btn" data-key="bb-vsMP"  onclick="load(this)">vs MP</button>
+      <button class="nav-btn" data-key="bb-vsCO"  onclick="load(this)">vs CO</button>
+      <button class="nav-btn" data-key="bb-vsBTN" onclick="load(this)">vs BTN</button>
+      <button class="nav-btn" data-key="bb-vsSB"  onclick="load(this)">vs SB</button>
+    </div>
+    <div class="grp">
+      <div class="grp-hd c-blue">SQZ</div>
+      <button class="nav-btn" data-key="sqz-btn" onclick="load(this)">BTN</button>
+      <button class="nav-btn" data-key="sqz-sb"  onclick="load(this)">SB</button>
+      <button class="nav-btn" data-key="sqz-bb"  onclick="load(this)">BB</button>
+    </div>
+    <div class="grp">
+      <div class="grp-hd c-mut">OTROS</div>
+      <button class="nav-btn" data-key="otros-bets"  onclick="load(this)">BETS</button>
+      <button class="nav-btn" data-key="otros-stats" onclick="load(this)">STATS</button>
+    </div>
+    <div class="grp">
+      <div class="grp-hd c-green">PREMISAS</div>
+      <button class="nav-btn" data-key="prem-pre"  onclick="load(this)">PREFLOP</button>
+      <button class="nav-btn" data-key="prem-post" onclick="load(this)">POSTFLOP</button>
+    </div>
+  </nav>
+</div>
+
+<!-- ══ BOTTOM ════════════════════════════════════════════════════ -->
+<div class="bot">
+  <div class="bot-sec" style="flex:2.4;min-width:0">
+    <div class="bot-hd c-red">3BET · F4B · 5BET</div>
+    <div class="bot-btns">
+      <button class="bot-btn" data-key="3bet-mp-vsep"  onclick="load(this)">MP·EP</button>
+      <button class="bot-btn" data-key="3bet-co-vsep"  onclick="load(this)">CO·EP</button>
+      <button class="bot-btn" data-key="3bet-co-vsmp"  onclick="load(this)">CO·MP</button>
+      <button class="bot-btn" data-key="3bet-btn-vsep" onclick="load(this)">BTN·EP</button>
+      <button class="bot-btn" data-key="3bet-btn-vsmp" onclick="load(this)">BTN·MP</button>
+      <button class="bot-btn" data-key="3bet-btn-vsco" onclick="load(this)">BTN·CO</button>
+      <button class="bot-btn" data-key="3bet-sb-vsep"  onclick="load(this)">SB·EP</button>
+      <button class="bot-btn" data-key="3bet-sb-vsmp"  onclick="load(this)">SB·MP</button>
+      <button class="bot-btn" data-key="3bet-sb-vsco"  onclick="load(this)">SB·CO</button>
+      <button class="bot-btn" data-key="3bet-sb-vsbtn" onclick="load(this)">SB·BTN</button>
+    </div>
+  </div>
+  <div class="bot-sec" style="flex:.9;min-width:0">
+    <div class="bot-hd c-mut">ROL</div>
+    <div class="bot-btns">
+      <button class="bot-btn" data-key="rol-mp"  onclick="load(this)">MP</button>
+      <button class="bot-btn" data-key="rol-co"  onclick="load(this)">CO</button>
+      <button class="bot-btn" data-key="rol-btn" onclick="load(this)">BTN</button>
+      <button class="bot-btn" data-key="rol-sb"  onclick="load(this)">SB</button>
+    </div>
+  </div>
+  <div class="bot-sec" style="flex:.8;min-width:0">
+    <div class="bot-hd c-blue">COLD 4BET</div>
+    <div class="bot-btns">
+      <button class="bot-btn" data-key="cold4-ip"  onclick="load(this)">IP</button>
+      <button class="bot-btn" data-key="cold4-oop" onclick="load(this)">OOP</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCRIPTS ════════════════════════════════════════════════════ -->
+<script src="splits.js"></script>
+<script src="ranges.js"></script>
+<script>
+
+/* ── Static content for BETS / STATS / PREMISAS ──────────────── */
+const STATIC = {
+
+'otros-bets': {
+  label: 'OTROS · BETS',
+  html: `<div class="bets-wrap">
+    <div class="bets-card">
+      <div class="bets-head c-acc">3BET IP</div>
+      <div class="bets-row"><span class="bets-key">2 / 2,2 / 2,25</span><span class="bets-val">7 BB</span></div>
+      <div class="bets-row"><span class="bets-key">2,3 / 2,5</span><span class="bets-val">7,5 BB</span></div>
+      <div class="bets-row"><span class="bets-key">2,7 / 2,8</span><span class="bets-val">8,5 BB</span></div>
+      <div class="bets-row"><span class="bets-key">3</span><span class="bets-val">9 BB</span></div>
+    </div>
+    <div class="bets-card">
+      <div class="bets-head c-acc">3BET OOP</div>
+      <div class="bets-row"><span class="bets-key">2 / 2,2 / 2,25</span><span class="bets-val">10 BB</span></div>
+      <div class="bets-row"><span class="bets-key">2,5</span><span class="bets-val">12 BB</span></div>
+      <div class="bets-row"><span class="bets-key">3</span><span class="bets-val">12 BB</span></div>
+      <div class="bets-row"><span class="bets-key">3,5</span><span class="bets-val">13 BB</span></div>
+    </div>
+    <div class="bets-card">
+      <div class="bets-head c-acc">3BET IP · BB vs SB</div>
+      <div class="bets-row"><span class="bets-key">2 / 2,2 / 2,25</span><span class="bets-val">9 BB</span></div>
+      <div class="bets-row"><span class="bets-key">2,5 / 3</span><span class="bets-val">10 BB</span></div>
+      <div class="bets-row"><span class="bets-key">3,5</span><span class="bets-val">12 BB</span></div>
+    </div>
+    <div class="bets-card">
+      <div class="bets-head c-acc">SQZ</div>
+      <div class="bets-row"><span class="bets-key">SQZ IP</span><span class="bets-val">× 4 BB</span></div>
+      <div class="bets-row"><span class="bets-key">SQZ OOP</span><span class="bets-val">× 5 BB (máx 15 BB)</span></div>
+    </div>
+    <div class="bets-card bets-card-full">
+      <div class="bets-head c-acc">4BET Y C4 (tamaño del raise inicial)</div>
+      <div class="bets-4col">
+        <div class="bets-row"><span class="bets-key">6</span><span class="bets-val">17 BB</span></div>
+        <div class="bets-row"><span class="bets-key">7</span><span class="bets-val">19 BB</span></div>
+        <div class="bets-row"><span class="bets-key">8</span><span class="bets-val">20 BB</span></div>
+        <div class="bets-row"><span class="bets-key">9</span><span class="bets-val">22 BB</span></div>
+        <div class="bets-row"><span class="bets-key">10</span><span class="bets-val">23 BB</span></div>
+        <div class="bets-row"><span class="bets-key">11</span><span class="bets-val">25 BB</span></div>
+        <div class="bets-row"><span class="bets-key">12</span><span class="bets-val">26 BB</span></div>
+        <div class="bets-row"><span class="bets-key">13</span><span class="bets-val">27 BB</span></div>
+      </div>
+    </div>
+  </div>`
+},
+
+'otros-stats': {
+  label: 'OTROS · STATS',
+  html: `<div class="stats-wrap">
+    <div class="stats-card">
+      <div class="stats-head">Tipos de jugador</div>
+      <div class="player-types">
+        <div class="pt-row">
+          <div class="pt-dot" style="background:#ef4444"></div>
+          <div class="pt-name">SUPER REG</div>
+          <div class="pt-stats">3BET +10 · WWSF +49</div>
+        </div>
+        <div class="pt-row">
+          <div class="pt-dot" style="background:#eab308"></div>
+          <div class="pt-name">REG</div>
+          <div class="pt-stats">3BET +6 · WWSF 47/49</div>
+        </div>
+        <div class="pt-row">
+          <div class="pt-dot" style="background:#a855f7"></div>
+          <div class="pt-name">NIT</div>
+          <div class="pt-stats">3BET +6 · WWSF 46−</div>
+        </div>
+        <div class="pt-row">
+          <div class="pt-dot" style="background:#3b82f6"></div>
+          <div class="pt-name">SUPER NIT</div>
+          <div class="pt-stats">3BET −5 · WWSF 46−</div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-card">
+      <div class="stats-head">PRF EP / SB · 3BET MPvs / BBvs</div>
+      <div style="padding:8px 12px 4px;font-size:.63rem;color:var(--mut);font-variant-numeric:tabular-nums">
+        Referencia: <strong style="color:var(--acc)">23 · 19 · 10.4/54/22/64 · 42/50/46 · 48K</strong>
+      </div>
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Pos</th><th>VPIP</th><th>PFR</th><th>3BET</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>EP</td><td>15</td><td>33</td><td>32</td></tr>
+          <tr><td>MP</td><td>19</td><td>38</td><td>43</td></tr>
+          <tr><td>CO</td><td>28</td><td>45</td><td>52</td></tr>
+          <tr><td>BU</td><td>42</td><td>59</td><td>—</td></tr>
+          <tr><td>SB</td><td>52</td><td>—</td><td>63</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stats-card">
+      <div class="stats-head">3BET por posición vs villano</div>
+      <table class="stats-table">
+        <thead>
+          <tr><th>Hero</th><th>vs EP</th><th>vs MP</th><th>vs CO</th><th>vs BU</th><th>vs SB/BB</th><th>WWSF</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MP</td><td>7</td><td>—</td><td>—</td><td>—</td><td>7</td><td>44·9</td></tr>
+          <tr><td>CO</td><td>9</td><td>9</td><td>—</td><td>—</td><td>9</td><td>55·22</td></tr>
+          <tr><td>BU</td><td>8</td><td>11</td><td>13</td><td>—</td><td>11</td><td>68</td></tr>
+          <tr><td>SB</td><td>7</td><td>10</td><td>11</td><td>14</td><td>12</td><td>64</td></tr>
+          <tr><td>BB</td><td>5</td><td>6</td><td>8</td><td>10</td><td>23·11</td><td>69</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`
+},
+
+'prem-pre': {
+  label: 'PREMISAS · PREFLOP',
+  html: `<div class="prem-wrap">
+    <div class="prem-card">
+      <div class="prem-head c-amber">VS REGULARES</div>
+      <div class="prem-body">
+        <ul class="prem-list">
+          <li>4bet a +30BB: solo pagamos con AA.</li>
+          <li>5bet a +40BB: solo pagamos con AA.</li>
+          <li>Si hacemos Cold 4bet y pushea EP/MP, solo pagamos con AA y KK.</li>
+          <li>Si nos hacen Cold 4bet estando en EP/MP, solo pagamos con AA y KK.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="prem-card">
+      <div class="prem-head c-green">VS RECREACIONALES</div>
+      <div class="prem-body">
+        <ul class="prem-list">
+          <li>Si hace L/R, SQZ o 4BET → tiene mano fuerte.</li>
+          <li>Short stack: si limpea, roleamos a 33% de su stack con 99+, AJs+, AQo+ y vamos all-in en cualquier flop.</li>
+          <li>Deep stack: si limpea, roleamos a 33% de su stack con QQ+, AK y vamos all-in en cualquier flop.</li>
+          <li>No jugar flips preflop para no regalar 50% de equity.</li>
+        </ul>
+      </div>
+    </div>
+  </div>`
+},
+
+'prem-post': {
+  label: 'PREMISAS · POSTFLOP',
+  html: `<div class="prem-wrap">
+    <div class="prem-card">
+      <div class="prem-head c-red">REGLAS GENERALES</div>
+      <div class="prem-body">
+        <div class="prem-alert">¡¡¡ RAISE o X/R EN TURN ES MUERTE !!!<br>SOLO PAGAMOS CON DOBLES+</div>
+        <ul class="prem-list">
+          <li>Si hacen X/R flop, bet turn y push river → solo pagamos dobles+.</li>
+          <li>Si nos hacen Farha → partimos de check en flop.</li>
+          <li>Raise o check/raise en river es muerte → solo pagamos con set+ si no hay carta doblada o color.</li>
+          <li>Donk en river es puro valor.</li>
+          <li>Si nos apuestan las 3 calles → es puro valor.</li>
+          <li>En board doblado no nos stackeamos ni con colores.</li>
+          <li>Si hacen check/raise en 3bet pot / 4bet pot → solo pagamos doble+.</li>
+        </ul>
+        <div class="prem-footer">¡¡¡ MI ENFOQUE NO ES GANAR DINERO<br>SINO TOMAR BUENAS DECISIONES !!!</div>
+      </div>
+    </div>
+  </div>`
+}
+
+}; // end STATIC
+
+/* ── Range renderer ──────────────────────────────────────────── */
+const R = ['A','K','Q','J','T','9','8','7','6','5','4','3','2'];
+const CLS = { 1:'c1', 2:'c2', 3:'c3', 4:'c4' };
+const C_VAR = { 1:'--c1', 2:'--c2', 3:'--c3', 4:'--c4' };
+
+function hand(i, j) {
+  if (i === j) return R[i] + R[j];
+  if (i < j)   return R[i] + R[j] + 's';
+  return R[j] + R[i] + 'o';
+}
+
+function renderRange(data) {
+  const splits = (typeof SPLITS !== 'undefined' && SPLITS[currentKey]?.splits) || {};
+  let html = '<div class="rg-wrap"><div class="rg">';
+  for (let i = 0; i < 13; i++) {
+    for (let j = 0; j < 13; j++) {
+      const v = data.grid[i][j];
+      const h = hand(i, j);
+      const sk = h;  // split key is hand name
+      if (splits[sk]) {
+        const [ca, cb, pct] = splits[sk];
+        html += `<div class="rc split" title="${h}"
+          style="--sp:${pct}%;background:linear-gradient(90deg,var(${C_VAR[ca]}) ${pct}%,var(${C_VAR[cb]}) ${pct}%)">${h}</div>`;
+      } else {
+        html += `<div class="rc ${CLS[v]||''}" title="${h}">${h}</div>`;
+      }
+    }
+  }
+  html += '</div>';
+  html += `<div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:var(--c1)"></div>4BET ALLIN</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--c2)"></div>4BET FOLD</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--c3)"></div>CALL 3BET</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--c4)"></div>OR FOLD</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--sur2);border:1px solid var(--bdr)"></div>No jugar</div>
+  </div></div>`;
+  return html;
+}
+
+/* ── Main load function ──────────────────────────────────────── */
+let currentKey = null;
+const allBtns = () => document.querySelectorAll('[data-key]');
+
+function load(btn) {
+  allBtns().forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const key = btn.dataset.key;
+  currentKey = key;
+
+  const disp    = document.getElementById('display');
+  const title   = document.getElementById('rng-title');
+  const sub     = document.getElementById('hdr-sub');
+  const hdrTit  = document.getElementById('hdr-title');
+  const badge   = document.getElementById('rng-badge');
+
+  disp.className = '';
+
+  // Static content (BETS / STATS / PREMISAS)
+  if (STATIC[key]) {
+    const s = STATIC[key];
+    title.textContent  = s.label;
+    hdrTit.textContent = s.label;
+    sub.textContent    = '';
+    badge.style.display = 'none';
+    disp.innerHTML = s.html;
+    return;
+  }
+
+  // Range data
+  const data = RANGES[key];
+  if (data) {
+    const count = data.grid.flat().filter(v => v > 0).length;
+    title.textContent  = data.label;
+    hdrTit.textContent = data.label;
+    sub.textContent    = `${count} combos en rango`;
+    badge.style.display = '';
+    badge.textContent = `${count} combos`;
+    disp.innerHTML = renderRange(data);
+  } else {
+    title.textContent  = key.replace(/-/g,' · ').toUpperCase();
+    hdrTit.textContent = key.replace(/-/g,' · ').toUpperCase();
+    sub.textContent    = '';
+    badge.style.display = 'none';
+    disp.innerHTML = `<div class="empty"><div class="empty-pm" style="font-size:3rem;opacity:.3">?</div>
+      <div class="empty-nl" style="margin-top:8px">Rango no disponible</div></div>`;
+  }
+}
+
+/* ── Theme toggle ────────────────────────────────────────────── */
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.dataset.theme === 'dark';
+  html.dataset.theme = isDark ? 'light' : 'dark';
+  document.getElementById('theme-icon').textContent = isDark ? '☾' : '☀';
+  document.getElementById('theme-lbl').textContent  = isDark ? 'Oscuro' : 'Claro';
+}
+
+/* ── Keyboard navigation ─────────────────────────────────────── */
+const ALL = [...document.querySelectorAll('[data-key]')];
+document.addEventListener('keydown', e => {
+  if (!currentKey) return;
+  const idx = ALL.findIndex(b => b.dataset.key === currentKey);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    const next = ALL[idx + 1]; if (next) next.click();
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    const prev = ALL[idx - 1]; if (prev) prev.click();
+  }
+});
+
+</script>
+</body>
+</html>
